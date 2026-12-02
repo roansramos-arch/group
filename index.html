@@ -1,0 +1,183 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>School Clinic Medicine Inventory</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="medical-icon">✚</div>
+    <h1>School Clinic Medicine Inventory System</h1>
+    <p>Medicine Monitoring, Inventory Management and Student Requests</p>
+</header>
+
+<main class="container">
+
+    <!-- DASHBOARD -->
+    <section class="dashboard">
+        <div class="stat-card">
+            <span>Total Medicines</span>
+            <h2 id="totalMedicines">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>Low Stock</span>
+            <h2 id="lowStock">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>Pending Requests</span>
+            <h2 id="pendingRequests">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>Expired Medicines</span>
+            <h2 id="expiredMedicines">0</h2>
+</div>
+    </section>
+
+    <!-- ADD MEDICINE -->
+    <section class="card">
+        <h2>✚ Add Clinic Medicine</h2>
+
+        <form id="addMedicineForm" class="form-grid">
+
+            <div>
+                <label>Medicine Code</label>
+                <input type="text" id="medCode"
+                    placeholder="e.g. CLN-05" required>
+            </div>
+
+            <div>
+                <label>Medicine Name</label>
+                <input type="text" id="medName"
+                    placeholder="Enter medicine name" required>
+            </div>
+
+            <div>
+                <label>Quantity</label>
+                <input type="number" id="medQuantity"
+                    min="0" placeholder="Enter quantity" required>
+            </div>
+
+            <div>
+                <label>Expiration Date</label>
+                <input type="date" id="medExpiry" required>
+            </div>
+
+            <div class="full-width">
+                <button type="submit" class="primary-btn">
++ Add Medicine
+                </button>
+            </div>
+
+        </form>
+    </section>
+
+    <!-- INVENTORY -->
+    <section class="card">
+        <div class="section-heading">
+            <h2>Medicine Inventory</h2>
+
+            <div class="toolbar">
+                <input type="search" id="searchMedicine"
+                    placeholder="Search medicine...">
+
+                <button type="button" id="lowStockButton"
+                    class="warning-btn">
+                    Low Stock Only
+                </button>
+
+                <button type="button" id="showAllButton"
+                    class="secondary-btn">
+                    Show All
+                </button>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Medicine Code</th>
+                        <th>Medicine Name</th>
+                        <th>Quantity</th>
+                        <th>Expiration Date</th>
+<th>Status</th>
+                        <th>Update Stock</th>
+                    </tr>
+                </thead>
+
+                <tbody id="inventoryTableBody"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- MEDICINE REQUEST -->
+    <section class="content-grid">
+
+        <div class="card">
+            <h2>Student / Faculty Request</h2>
+
+            <form id="requestForm">
+
+                <label>Requester Name</label>
+                <input type="text" id="requesterName"
+                    placeholder="Enter full name" required>
+
+                <label>Medicine Needed</label>
+                <input type="text" id="requestedMedicine"
+                    placeholder="Medicine name" required>
+
+                <label>Quantity</label>
+                <input type="number" id="requestQuantity"
+                    min="1" placeholder="Enter quantity" required>
+
+                <label>Purpose of Request</label>
+                <input type="text" id="requestPurpose"
+placeholder="Enter purpose" required>
+
+                <button type="submit" class="success-btn">
+                    Submit Request
+                </button>
+
+            </form>
+        </div>
+
+        <!-- REQUEST QUEUE -->
+        <div class="card">
+            <h2>Medicine Request Queue</h2>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Requester</th>
+                            <th>Medicine</th>
+                            <th>Quantity</th>
+                            <th>Purpose</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="requestTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 School Clinic Medicine Inventory System. All Rights Reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
